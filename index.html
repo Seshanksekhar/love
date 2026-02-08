@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<title>For YOU 💕</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+body {
+    margin: 0;
+    text-align: center;
+    background: linear-gradient(120deg, #ff9a9e, #fad0c4, #ffdde1);
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: white;
+    overflow: hidden;
+}
+
+.container {
+    margin-top: 120px;
+    animation: fadeIn 2s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+button {
+    font-size: 18px;
+    padding: 10px 18px;
+    margin: 10px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+#yes {
+    background: #2ecc71;
+    color: white;
+}
+
+#no {
+    background: #e74c3c;
+    color: white;
+    position: absolute;
+}
+
+/* Floating Hearts */
+.heart {
+    position: absolute;
+    bottom: -50px;
+    font-size: 25px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(0); }
+    to { transform: translateY(-800px); }
+}
+
+/* Love Letter Popup */
+.letter {
+    display: none;
+    position: fixed;
+    top: 10%;
+    left: 20%;
+    width: 60%;
+    max-height: 75vh;
+    background: white;
+    color: black;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0px 0px 15px black;
+    text-align: left;
+    overflow-y: auto;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>💖 SARVANI Garu Andi 💖</h1>
+<h2>Will you be my wife? 😍</h2>
+
+<p id="typing"></p>
+
+<button id="yes" onclick="yesClicked()">YES ❤️</button>
+<button id="no" onmouseover="moveButton()">NO 😢</button>
+
+<br><br>
+<button onclick="showLetter()">💌 Open My Love Letter</button>
+</div>
+
+<!-- Love Letter -->
+<div class="letter" id="loveLetter">
+<h2>💌 My Love Letter 💌</h2>
+<p style="white-space: pre-line;">
+I Know Nek E love Gata Istam Ledu Ani But Na Try nenu Chatuna Ante Matter em Ledu Sarvani Nenu ninnu 3 years Back mana clg lo chasanu, chudagani nachavu ani nenu chapanu kani, Roju Roju ke ne Meda prema parigipoendi, First lo anukuna edi love kadu emo ani tavtva tvatva ardam ayyedi edi paka ga love aa ani chala sarulu chapudam ani ne dagara ke vacha but bhyam vasindi agipoyanu, nak talusu nenu anta try chasina nvu nak padavu ani, but enduku ante nek nenu sariponu kabati but nak anipichi chaputuna ante, nvu nak No chaputavu ani talusu but iyyna kuda na try nenu estanu, Sare okasri edi vinu edi chaduvutunapudu ne mind lo nenu chaputunate vaste a feeling em antaro nak Talidu mari.......
+
+
+Ninnu kalisina roju naku teliyaledu,
+naa life intha beautiful ga maaruthundi ani.
+Nee presence okkate chaalu — na world motham calm aipothundi.
+
+Nee voice vinna prathi sari,
+naa heart ki oka soft hug dorikinattu untundi.
+Nee smile chuste,
+naalo unna prathi tension, prathi alochana silent ga karigipothayi.
+
+Nuvvu natho matladuthunte time kuda fast ga vellipothundi,
+kaani aa kshanalu na memory lo forever undipothayi.
+
+Nuvvu na life lo just person kaadu —
+oka safe place, oka warm feeling, oka beautiful dream.
+
+Nenu perfect kaakapovachu,
+kani ninnu love cheyyadam lo matram 100% real.
+
+Naatho unduva plzz…
+nee tho nadiche prathi step naku special.
+
+Ninnu chusina prathi sari,
+naalo oka kottha happiness puttukosthundi.
+Nuvvu pakkana unte,
+life entha simple ga beautiful ga untundo anipistundi.
+
+Nee kallalo nenu chusina care,
+nannu chala safe ga feel cheyistundi.
+Nee navvu vinnadam kshanam,
+naa heart ki silent ga oka melody la anipistundi.
+
+Nuvvu dooram ga unna kuda,
+naa alochanallo eppudu daggare untav.
+Nuvvu daggara unte matram,
+aa time slow ga aagipothe bagundu anipistundi.
+
+Nuvvu na life lo ke vachaka,
+love ante enti ani nenu nerchukuntunna.
+Adi loud kaadu, fast kaadu —
+soft, steady, and very real.
+
+Konni sarlu alochistha —
+na life lo inni beautiful moments ela vachayi ani…
+Appudu telusthundi,
+aa moments anni nee valle ani.
+
+Nee kosam nenu change avvalani kaadu,
+better person avvalani anipistundi.
+Nee happiness na responsibility la anipistundi,
+nee pain na own pain la feel avuthundi.
+
+Nuvvu na life lo undadam oka coincidence la anipinchadu —
+oka destiny la anipistundi.
+Nenu ninnu choose chesaledu,
+naa heart automatic ga ninnu choose chesindi.
+
+Konni sarlu nenu matladakunda kuda,
+nuvvu nannu artham chesukuntav.
+Aa understanding chuste,
+love ante words kaadu, feeling ani telusthundi.
+
+Nenu eppudu over promises ivvanu,
+kani okka promise matram chesthunna —
+ninnu respect cheyyadam, care cheyyadam,
+and ninnu pure ga love cheyyadam.
+
+Okka mata lo cheppalante,
+nuvvu na comfort, na strength, na peace.
+
+Ee love just feeling kaadu,
+nenu chesina best decision la anipistundi.
+
+Nenu ninnu impress cheyyadaniki try cheyyanu,
+ninnu happy ga chudali ane pray chesthanu.
+</p>
+<button onclick="closeLetter()">Close</button>
+</div>
+
+<script>
+window.onload = function() {
+    startTyping();
+    startHearts();
+};
+
+var text = "Yayyy! ❤️ I love you sooo much! 😘";
+var i = 0;
+
+function startTyping() {
+    if (i < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(startTyping, 100);
+    }
+}
+
+function yesClicked() {
+    confetti({
+        particleCount: 200,
+        spread: 120,
+        origin: { y: 0.6 }
+    });
+
+    var data = {
+        name: "Sarvani",
+        message: "YES Clicked ❤️",
+        time: new Date().toLocaleString()
+    };
+
+    fetch("https://script.google.com/macros/s/AKfycbzshyugqbUAuALnxO7uca1T0QqZ1fRYzM72C_oaio8XBsiqZ4EAOFAZ1IYELsIYwMY/exec", {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+    })
+    .then(() => {
+        alert("YES Clicked! Saved to Google Sheets ❤️");
+    })
+    .catch(err => console.log(err));
+}
+
+function moveButton() {
+    var x = Math.random() * (window.innerWidth - 100);
+    var y = Math.random() * (window.innerHeight - 50);
+    document.getElementById("no").style.left = x + "px";
+    document.getElementById("no").style.top = y + "px";
+}
+
+function showLetter() {
+    document.getElementById("loveLetter").style.display = "block";
+}
+
+function closeLetter() {
+    document.getElementById("loveLetter").style.display = "none";
+}
+
+function startHearts() {
+    setInterval(function() {
+        var heart = document.createElement("div");
+        heart.innerHTML = "❤️";
+        heart.className = "heart";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 6000);
+    }, 500);
+}
+</script>
+
+</body>
+</html>
